@@ -33,6 +33,8 @@ The Domain-Specific Language (DSL) is designed to generate business flowcharts e
 ## Steps to Generate Files with ANTLR:
 To develop the DSL from scratch, **ANTLR** is utilized to generate the lexer and parser. The **IntelliJ IDE**, equipped with the ANTLR plugin, aids in visualizing the parse tree and streamlining the workflow.
 
+
+
 1. **Create a `.g4` file**  
    - This file contains the grammar definitions.
 
