@@ -86,3 +86,53 @@ program     : statements  ;                // The program consists of zero or mo
 statements : statement*;
 statement   : NAME COLON ACTION SHAPE COLOR? ( LPAREN statements RPAREN )? ;
 
+## Implementation
+### Parser Generator Tool selection
+Among the numerous parsers , ANTLR has been chosen because the target language is somwthing that is compatible with JavaScript. As the idea is rendering shapes on the websites.
+flex,bison is generally used where the target language is C/C++.  PLY is used for the python. Hence, other options like PEG.js can be considered as parser. Because it is used in Web DSLs, JSON-like language parsing.
+
+### Grammar
+The Grammar is of EBNF type.
+
+### Parser and Lexer generation
+After formating the grammar rules, it is needed to generate lexer and parser. In order to do that, in the CLI the piece of coded needed to run
+```
+antlr grammarName.g4
+```
+This line of code will generate Lexer.java, Parser.java, Visitor.java, Listener.java , BaseVisitor.java, BaseListener.java, Interpreter.java. Then these java files needed to be compiled. In order to do that
+```
+javac grammarName*.java
+```
+This line of code will compile all the java files. To run the lexer and parser, it is needed to make a class named "DSLRunner.java". 
+
+### Testing
+In this phase, it is needed to make a LexerTest and ParserTest class in Java.
+
+### AST to JSON
+In this step, a java class ASTtoJSON is made.This class generated a "output.json" file.
+
+### JSON manipulation
+The JSON file is manipulated by JavaScript and an HTML file is made to show the shape on the browser.
+
+
+## Challenges and  Solutions
+It is a challenege to know whether the grammar has been written correctly or not. ANTLR plugin in IntelliJ makes the process very easy. Anyone can view the parse tree in the ANTLR preview of IntelliJ
+
+## Results
+The parse tree looks like 
+
+![parseTree](https://github.com/user-attachments/assets/c5e807e5-72c1-47ce-9e6a-42dd1e43f522)
+
+
+## Future Work
+### Shape Introduction
+There will be more shape. Diamond, Circle, Arrow.
+
+### Text 
+The shape will contain texts
+
+### Canvas, Log, Code box 
+The whole output will be shown on the canves in the left side of the website. Log section will be on the right side. The code section will go beneath where the main code will be written.
+
+### Pixel,Color
+Pixel and color of each shape and the gap between them will be also integrated
