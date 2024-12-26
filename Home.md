@@ -86,6 +86,7 @@ program     : statements  ;                // The program consists of zero or mo
 statements : statement*;
 statement   : NAME COLON ACTION SHAPE COLOR? ( LPAREN statements RPAREN )? ;
 
+```
 
 ## Implementation
 ### Parser Generator Tool selection
