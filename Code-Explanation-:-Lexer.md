@@ -65,14 +65,14 @@ These symbolic names are used to give human-readable names to tokens like COLON,
 
 
 ## Vocabulary
-`public static final Vocabulary VOCABULARY = new VocabularyImpl(_LITERAL_NAMES, _SYMBOLIC_NAMES);`
+`public static final Vocabulary VOCABULARY = new VocabularyImpl(_LITERAL_NAMES, _SYMBOLIC_NAMES);` <br>
 VOCABULARY is a map between the literal and symbolic names of tokens. This is used by the Lexer to match patterns in the input and return corresponding tokens.
 
 
 ## Overridden Methods:
-`getGrammarFileName()` Returns the name of the grammar file (DSL2.g4).
-`getRuleNames()`Returns the rule names defined earlier.
-`getSerializedATN()` Returns the serialized version of the ATN used for token matching.
+`getGrammarFileName()` Returns the name of the grammar file (DSL2.g4). <br>
+`getRuleNames()`Returns the rule names defined earlier.<br>
+`getSerializedATN()` Returns the serialized version of the ATN used for token matching.<br>
 `getVocabulary()` Returns the vocabulary of the Lexer (tokens and their names).
 
 ## DFA
