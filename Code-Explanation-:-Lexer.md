@@ -21,33 +21,46 @@ These tokens correspond to elements in the grammar like : (COLON), variable name
 Channels are used to control how tokens are processed and which tokens are sent to the lexer. There are two primary channel. Default Channel and Hidden Channel. Default is the standard channel where most tokens are sent. Tokens that are relevant for parsing (like keywords, identifiers, literals, etc.) are usually placed on this channel. Hidden Channel is a special channel used for tokens that are typically not needed during the parsing process but are still necessary for lexical analysis, such as whitespace (WS) or comments. Tokens sent to the hidden channel are ignored by the parser.
 
 ## Modes
-`public static String[] modeNames = {
+```
+public static String[] modeNames = {
    "DEFAULT_MODE"
-};`<br>
+};
+```
+<br>
 In ANTLR, modes define different tokenizing behaviors, which can be useful for handling different parts of the language, such as comments, strings, or other special sections that require distinct lexical rules. This particular lexer has only one mode, DEFAULT_MODE. This is the default behavior where most of the lexing rules will be applied
 
 ## Rule Names
-`private static String[] makeRuleNames() {
+```
+private static String[] makeRuleNames() {
    return new String[] {
       "COLON", "NAME", "ACTION", "SHAPE", "LPAREN", "RPAREN", "COLOR", "WS"
    };
-}` <br>
+}
+```
+ <br>
 This method defines the rule names that correspond to the token definitions. These rules match patterns in the input text, such as a colon (:), a name, or an action like "create".
 
 ## Literal Names
-`private static String[] makeLiteralNames() {
+```
+private static String[] makeLiteralNames() {
    return new String[] {
       null, "':'", null, "'create'", null, "'('", "')'"
    };
-}`<br>
+}
+```
+<br>
 These are literal values associated with token types, such as the literal : for the COLON token.
 
 ## Symbolic Names
-`private static String[] makeSymbolicNames() {
+```
+private static String[] makeSymbolicNames() {
     return new String[] {
         null, "COLON", "NAME", "ACTION", "SHAPE", "LPAREN", "RPAREN", "COLOR", "WS"
     };
-}` <br>
+}
+
+``` 
+<br>
 These symbolic names are used to give human-readable names to tokens like COLON, NAME, ACTION, etc.
 
 
