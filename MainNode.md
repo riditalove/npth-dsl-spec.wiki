@@ -23,3 +23,24 @@ MainNode next; // A reference to the next node in the list.
 * `selfId`: Gives a unique number to this node.
 * `name`, `action`, `shape`, `color`: Store details about what this node represents.
 * `next`: Points to the next node in the list (like a chain link).
+
+## Constructor
+```
+public MainNode(int parentId, int selfId, String name, String action, String shape, String color, MainNode next) {
+    this.parentId = parentId;
+    this.selfId = selfId;
+    this.name = name;
+    this.action = action;
+    this.shape = shape;
+    this.color = color;
+    this.next = next;
+}
+```
+
+## What It Does:
+
+1. When you create a new node, you specify:
+2. Who its parent is (parentId).
+3. What its unique ID is (selfId).
+4. What information it holds (name, action, shape, color).
+5. Which node comes next (next).
