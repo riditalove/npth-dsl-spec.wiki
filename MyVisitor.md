@@ -34,5 +34,4 @@ for(DSL2Parser.StatementContext stmt : ctx.statements().statement()) {
 * Every visit(),visit****() function retures an ASTNode
 3. Returns the root node (programNode), which now has all its child nodes attached.
 
-## Key Features:
 
