@@ -31,5 +31,17 @@ ANTLR offers flexibility:
 
 ## Lexer , Parser
 
-ANTLR generates lexer,parser
+ANTLR generates lexer , parser. Lexer breaks input text into tokens (small meaningful units like keywords, identifiers, or symbols). and
+Parser analyzes tokens to ensure they follow the language's grammar and builds a syntax tree.
 
+## Purpose of AST
+
+AST (Abstract Syntax Tree) is a simplified and more meaningful representation of the program's logic.
+For instance:
+* ANTLR’s parse tree contains every detail about grammar rules.
+* Your AST focuses only on meaningful nodes like Rectangle, Circle, Color, etc.
+* Parse Tree can be varied according to any change in grammar. But minor change is occurred in AST. Because, AST only deals with the main properties of the grammar. ( For example: color,shape, action etc). It remains almost the same regardless of the grammatical syntax. So, No matter how you change the syntax of the DSL, the parse tree might change, but AST will be remain almost the similar.
+
+## Custom Visitor (MyVisitor class)
+
+ANTLR already generates a visitor class. A visitor class visit each of the node of the tree.
