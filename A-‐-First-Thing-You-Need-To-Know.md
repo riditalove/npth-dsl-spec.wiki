@@ -43,4 +43,4 @@ For instance:
 
 ## Custom Visitor (MyVisitor class)
 
-ANTLR already generates a visitor class. A visitor class visit each of the node of the tree. ANTLR already provides a visit() method. In visit() method, it has traversed the tree based in the type of the context.
+ANTLR already generates a visitor class. A visitor class visit each of the node of the tree. ANTLR already provides a visit() method. In visit() method, it has traversed the tree based in the type of the context. 
