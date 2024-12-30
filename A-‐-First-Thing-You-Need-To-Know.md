@@ -43,4 +43,4 @@ For instance:
 
 ## Custom Visitor (MyVisitor class)
 
-ANTLR already generates a visitor class. A visitor class visit each of the node of the tree. ANTLR already provides a visit() method which in the [org.antlr.v4.runtime.tree](https://www.antlr.org/api/Java/org/antlr/v4/runtime/tree/package-summary.html) 
+ANTLR already generates a visitor class. A visitor class visit each of the node of the tree. ANTLR already provides a visit() method in its public AbstractParseTreeVisitor(). Go through the documentation [know more about visit() method](https://www.antlr.org/api/Java/org/antlr/v4/runtime/tree/ParseTreeVisitor.html)
