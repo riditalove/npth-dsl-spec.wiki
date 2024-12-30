@@ -41,7 +41,27 @@ For instance:
 * Your AST focuses only on meaningful nodes like Rectangle, Circle, Color, etc.
 * Parse Tree can be varied according to any change in grammar. But minor change is occurred in AST. Because, AST only deals with the main properties of the grammar. ( For example: color,shape, action etc). It remains almost the same regardless of the grammatical syntax. So, No matter how you change the syntax of the DSL, the parse tree might change, but AST will be remain almost the similar.
 
-## Custom Visitor (MyVisitor class)
+## ANTLR's visitor pattern
 
-ANTLR already generates a visitor class. A visitor class visit each of the node of the tree. ANTLR already provides a visit() method in its public AbstractParseTreeVisitor(). Go through the documentation [know more about visit() method](https://www.antlr.org/api/Java/org/antlr/v4/runtime/tree/ParseTreeVisitor.html)
-if we wrap up the whole concept then we can conclude that, visit() method takes a parseTree and it's return type is generic type <T>. Here the generic type that we defined is ASTNode. You can also use your own generic type. or use ASTNode type. Now, when the parse tree is passed as a parameter in the visit() method, it will check according to the RuleName. Meaning, If you see the Rules in the grammar.g4 file, you will see the rules "program" and "statements", "statement". Now , the visit() method will decide which context the parse tree should be passed. If the context is program, then it will call its visitProgram() method. If the context is statement, then it will call its visitStatement() method. Now, these how these method will be executed will be programmed by the programmer in MyVisitor class
+ANTLR's visitor mechanism simplifies the process of navigating and processing parse trees by associating specific context nodes with their corresponding visitor methods.
+Key Points About the visit() Method
+Generic Return Type:
+
+The visit() method in ParseTreeVisitor has a generic return type <T>. This allows you to define the type of data produced when visiting nodes (e.g., ASTNode, String, Integer, etc.).
+Context-Specific Methods:
+
+The visit() method dynamically delegates processing to the appropriate context-specific method based on the parse tree's rule name (as defined in your grammar file).
+For example, given grammar rules like program, statements, and statement, ANTLR generates methods visitProgram(ProgramContext ctx), visitStatements(StatementsContext ctx), and visitStatement(StatementContext ctx) in the visitor class.
+Custom Visitor Implementation:
+You create a subclass of the generated visitor class (e.g., MyVisitor) to define the logic for each node. The behavior of these methods determines how the parse tree is processed.
+
+## Key Observations
+**Dynamic Method Dispatch:**
+The visit() method in the AbstractParseTreeVisitor automatically invokes the appropriate context-specific method like visitProgram() or visitStatement() based on the parse tree structure.
+
+**Custom Logic in Visitor:**
+You can define what happens for each rule in the grammar. For instance, visitStatement() extracts the string value and processes it accordingly.
+
+**ASTNode Integration:**
+By using a custom type like ASTNode, you can build an abstract syntax tree (AST) or any intermediate representation during the traversal.
+This design makes it straightforward to extend the functionality by simply adding more logic to context-specific methods in the custom visitor (MyVisitor). The abstraction provided by ANTLR reduces boilerplate and ensures type-safe traversal of the parse tree.
