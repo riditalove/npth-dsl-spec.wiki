@@ -44,3 +44,11 @@ statement   : NAME COLON ACTION SHAPE COLOR?
               (ARROW LPAREN statements RPAREN)?; // Optional nested statements
 relation    : (NAME ARROW NAME)+;             // One or more NAME ARROW NAME sequences
 ```
+
+### The parse tree generated for the code
+```
+MyRect1 : create Rectangle blue
+MyCir1 : create Circle red
+MyRect1 -> MyCir1
+```
+![parseTree](https://github.com/user-attachments/assets/9072140b-a2c4-470a-ba1f-b53217287ed0)
