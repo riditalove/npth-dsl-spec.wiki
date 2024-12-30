@@ -64,4 +64,4 @@ You can define what happens for each rule in the grammar. For instance, visitSta
 
 **ASTNode Integration:**
 By using a custom type like ASTNode, you can build an abstract syntax tree (AST) or any intermediate representation during the traversal.
-This design makes it straightforward to extend the functionality by simply adding more logic to context-specific methods in the custom visitor (MyVisitor). The abstraction provided by ANTLR reduces boilerplate and ensures type-safe traversal of the parse tree.
+This design makes it straightforward to extend the functionality by simply adding more logic to context-specific methods in the custom visitor (MyVisitor). The abstraction provided by ANTLR reduces boilerplate and ensures type-safe traversal of the parse tree.[Read this to know more about the visitor pattern](https://www.antlr.org/api/Java/org/antlr/v4/runtime/tree/ParseTreeVisitor.html)
