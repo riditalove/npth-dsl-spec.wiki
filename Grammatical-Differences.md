@@ -20,7 +20,8 @@ statements : statement*;
 statement   : NAME COLON ACTION SHAPE COLOR? ( LPAREN statements RPAREN )? ;
 ```
 ### The parse tree generated for this code `MyRect1 : create Rectangle red ( MyCircle1 : create Circle blue) MyCircle2 : create Circle pink`
-![parseTree](https://github.com/user-attachments/assets/2af43cd1-8b16-4f4f-aaf7-ed9c9eb26ceb)
+![parseTree](https://github.com/user-attachments/assets/b7e4c990-6097-42ed-aef0-49741178bf19)
+
 
 ## Parent-child-sibling relationship
 ```
@@ -51,4 +52,5 @@ MyRect1 : create Rectangle blue
 MyCir1 : create Circle red
 MyRect1 -> MyCir1
 ```
-![parseTree](https://github.com/user-attachments/assets/9072140b-a2c4-470a-ba1f-b53217287ed0)
+![parseTree](https://github.com/user-attachments/assets/99e6b7bb-4870-4b2f-95b6-2bb2b329bb85)
+
