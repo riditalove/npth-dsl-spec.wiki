@@ -19,7 +19,8 @@ program     : statements  ;                // The program consists of zero or mo
 statements : statement*;
 statement   : NAME COLON ACTION SHAPE COLOR? ( LPAREN statements RPAREN )? ;
 ```
-### The parse tree generated for this code `MyRect1 : create Rectangle red ( MyCircle1 : create Circle blue) MyCircle2 : create Circle pink`
+### The parse tree generated for this code
+ `MyRect1 : create Rectangle red ( MyCircle1 : create Circle blue) MyCircle2 : create Circle pink`
 ![parseTree](https://github.com/user-attachments/assets/b7e4c990-6097-42ed-aef0-49741178bf19)
 
 
