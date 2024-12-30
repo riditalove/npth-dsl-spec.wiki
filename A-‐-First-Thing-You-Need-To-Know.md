@@ -22,12 +22,11 @@ ANTLR automates all this:
   * ANTLR generates the parser, lexer, and visitor code.
   * It also provides robust error handling for free.
 This significantly reduces the effort, making ANTLR an invaluable tool for DSL development.
-**5. Future-Proofing Your DSL**
+5. **Future-Proofing Your DSL** <br>
 ANTLR offers flexibility:
 
-5. **Extending Grammar**: If you add new features (e.g., animations or grouping of shapes), you only need to update the grammar file, and ANTLR handles the rest.
-
-6. **Cross-Language Support**: ANTLR-generated parsers can work in multiple languages (Java, Python, C#, etc.), making your DSL portable.
+* **Extending Grammar**: If you add new features (e.g., animations or grouping of shapes), you only need to update the grammar file, and ANTLR handles the rest.
+* **Cross-Language Support**: ANTLR-generated parsers can work in multiple languages (Java, Python, C#, etc.), making your DSL portable.
 
 ## Lexer , Parser
 
